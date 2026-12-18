@@ -1,0 +1,55 @@
+# Build output
+/build/
+/build-*/
+/builds/
+/out/
+*.o
+*.obj
+*.exe
+*.dll
+*.a
+*.so
+*.dylib
+*.pdb
+*.ilk
+*.exp
+*.lib
+
+# Installer output
+*.msi
+*.wixobj
+*.wixpdb
+*.nsi.bak
+
+# CMake
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+CPackConfig.cmake
+CPackSourceConfig.cmake
+Testing/
+install_manifest.txt
+
+# Qt
+*.qmlc
+*.jsc
+*.moc
+moc_*.cpp
+qrc_*.cpp
+
+# Editors and OS
+.vs/
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Agent and chat attachments
+.cloud-attachments/
+.freebuff/
+
+# Logs
+*.log

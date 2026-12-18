@@ -1,0 +1,6 @@
+#define IDI_ARKE_ICON 101
+#define IDR_LOGO_MARK 102
+
+1 24 "app.manifest"
+IDI_ARKE_ICON ICON "arke.ico"
+IDR_LOGO_MARK RCDATA "../assets/logo_mark.png"
