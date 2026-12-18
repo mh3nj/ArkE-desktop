@@ -16,7 +16,9 @@ This repository is the C++20 desktop client. The other ARK-E repositories are:
 
 ## Features
 
-- Black hole landing scene, cards view, and constellation sky view.
+- Black hole landing scene and a real 3D constellation: glowing memory orbs on a sphere, drag to orbit, wheel to zoom, and slow auto rotation.
+- Memories with the same mood connect with colored 3D curves, and a thin line links memories in order.
+- Hover an orb to preview its story, click it to open the memory, and switch to the cards view when you want a list.
 - Add, edit, and delete memories with a photo, story, mood, and location.
 - Threaded replies up to three levels deep.
 - Five default moods plus custom moods with your own label, color, and emoji.
