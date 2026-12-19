@@ -53,3 +53,7 @@ Thumbs.db
 
 # Logs
 *.log
+
+# Local deliverables and scratch
+/deliverables/
+/_tmp/

@@ -3,8 +3,8 @@
 #include <random>
 #include <unordered_map>
 
-#include "dialogs.hpp"
 #include "win_common.hpp"
+#include "gift_render.hpp"
 
 #ifndef IDI_ARKE_ICON
 #define IDI_ARKE_ICON 101
@@ -696,7 +696,7 @@ void paintLandingScene(Gdiplus::Graphics& g, HDC memDc, AppState* s, int w, int 
   addZone(s, bx, 16.0f, 38.0f, 38.0f, ID_MENU);
 
   RECT vr{static_cast<LONG>(w) - 96, static_cast<LONG>(h) - 28, static_cast<LONG>(w) - 20, static_cast<LONG>(h) - 10};
-  drawTextGdi(memDc, s->fTiny, Gdiplus::Color(150, 255, 255, 255), L"v4.0.0", vr, DT_RIGHT | DT_SINGLELINE);
+  drawTextGdi(memDc, s->fTiny, Gdiplus::Color(150, 255, 255, 255), L"v3.0.0", vr, DT_RIGHT | DT_SINGLELINE);
 }
 
 // ---------------------------------------------------------------- constellation
@@ -961,7 +961,7 @@ void paintTopBar(Gdiplus::Graphics& g, HDC memDc, AppState* s, int w) {
 
   // left segmented view switch
   struct Seg { std::wstring label; int id; bool active; };
-  std::vector<Seg> segs = {{L"Constellation", ID_VIEW_CONST, s->page == 1}, {L"Cards", ID_VIEW_CARDS, s->page == 2}};
+  std::vector<Seg> segs = {{trW(lang, "app.view.constellation"), ID_VIEW_CONST, s->page == 1}, {trW(lang, "app.view.cards"), ID_VIEW_CARDS, s->page == 2}};
   float sx = 18.0f, sy = 16.0f, segH = 32.0f;
   std::vector<float> widths;
   float totalW = 6.0f;
@@ -1157,19 +1157,19 @@ void paintDrawer(Gdiplus::Graphics& g, HDC memDc, AppState* s, int w, int h) {
       rows.push_back({ID_LANG_BASE + static_cast<int>(i), L"", label, false, false});
     }
   } else {
-    rows.push_back({0, L"", L"NAVIGATION", false, true});
+    rows.push_back({0, L"", trW(lang, "app.section.navigation"), false, true});
     rows.push_back({ID_M_LANDING, L"\xE72B", trW(lang, "app.backToBlackHole"), false, false});
-    rows.push_back({0, L"", L"CREATE", false, true});
+    rows.push_back({0, L"", trW(lang, "app.section.create"), false, true});
     rows.push_back({ID_M_ADD, L"\xE710", trW(lang, "app.addMemory"), false, false});
-    rows.push_back({0, L"", L"ARCHIVE", false, true});
+    rows.push_back({0, L"", trW(lang, "app.section.archive"), false, true});
     if (!s->store->memories().empty()) rows.push_back({ID_M_EXPORT, L"\xE896", trW(lang, "app.exportArchive"), false, false});
     rows.push_back({ID_M_IMPORT, L"\xE898", trW(lang, "app.importArchive"), false, false});
     if (!s->store->memories().empty()) rows.push_back({ID_M_RESET, L"\xE7BA", trW(lang, "app.resetArchive"), true, false});
-    rows.push_back({0, L"", L"APPEARANCE", false, true});
+    rows.push_back({0, L"", trW(lang, "app.section.appearance"), false, true});
     rows.push_back({ID_M_THEME, L"\xE790", trW(lang, "app.themeStudio.menuLabel"), false, false});
     std::string code = s->store->language();
     rows.push_back({ID_M_LANG, L"\xE774", trW(lang, "app.language") + L"  \u00B7  " + arke_win::toWide(code), false, false});
-    rows.push_back({0, L"", L"SYSTEM", false, true});
+    rows.push_back({0, L"", trW(lang, "app.section.system"), false, true});
     rows.push_back({ID_M_OPTIONS, L"\xE713", trW(lang, "atlas.options"), false, false});
     rows.push_back({ID_M_ABOUT, L"\xE946", trW(lang, "app.about.menuLabel"), false, false});
   }
@@ -1203,7 +1203,7 @@ void paintDrawer(Gdiplus::Graphics& g, HDC memDc, AppState* s, int w, int h) {
 
   float fy = static_cast<float>(h) - 44.0f;
   drawLineGp(g, colWithA(p.line, 160), 1.0f, x0, fy, x0 + pw, fy);
-  drawTextAt(memDc, s->fTiny, colWithA(p.muted, 190), L"ARK-E  \u00B7  v4.0.0", x0 + 22.0f, fy + 8.0f, pw - 40.0f, 24.0f, DT_LEFT | DT_VCENTER | DT_SINGLELINE);
+  drawTextAt(memDc, s->fTiny, colWithA(p.muted, 190), L"ARK-E  \u00B7  v3.0.0", x0 + 22.0f, fy + 8.0f, pw - 40.0f, 24.0f, DT_LEFT | DT_VCENTER | DT_SINGLELINE);
 }
 
 void paintToast(Gdiplus::Graphics& g, HDC memDc, AppState* s, int w, int h) {
@@ -1698,7 +1698,7 @@ void paintThemeModal(AppState* s, Gdiplus::Graphics& g, HDC dc, int w, int h) {
     float hw = (varW - 6.0f) * 0.5f;
     if (active) fillRound(g, mixCol(p.bg2, p.accent, 0.45f), hx, vy + 3.0f, hw, 28.0f, 8.0f);
     else if (hv) fillRound(g, colWithA(p.fg, 20), hx, vy + 3.0f, hw, 28.0f, 8.0f);
-    drawTextGdi(dc, s->fSmall, active ? p.fg : p.muted, i == 0 ? L"dark" : L"light", rcOf(hx, vy + 3.0f, hw, 28.0f), DT_CENTER | DT_VCENTER | DT_SINGLELINE);
+    drawTextGdi(dc, s->fSmall, active ? p.fg : p.muted, trW(lang, i == 0 ? "app.themeStudio.filters.dark" : "app.themeStudio.filters.light"), rcOf(hx, vy + 3.0f, hw, 28.0f), DT_CENTER | DT_VCENTER | DT_SINGLELINE);
     addZone(s, hx, vy + 3.0f, hw, 28.0f, ID_TH_VARIANT_BASE + i);
   }
 
@@ -1720,7 +1720,7 @@ void paintThemeModal(AppState* s, Gdiplus::Graphics& g, HDC dc, int w, int h) {
   y += 6 * 30.0f + 4.0f;
 
   if (s->themePalette >= 0) {
-    drawTextAt(dc, s->fTiny, p.muted, L"PALETTE", rxv, y, 80.0f, 16.0f, DT_LEFT | DT_SINGLELINE);
+    drawTextAt(dc, s->fTiny, p.muted, trW(lang, "app.themeStudio.palette"), rxv, y, 80.0f, 16.0f, DT_LEFT | DT_SINGLELINE);
     y += 16.0f;
     for (int i = 0; i < 20; ++i) {
       int col = i % 10, row = i / 10;
@@ -1789,13 +1789,13 @@ void paintOptionsModal(AppState* s, Gdiplus::Graphics& g, HDC dc, int w, int h) 
   int langRows = (static_cast<int>(langs.size()) + 2) / 3;
   y += langRows * (tileH + 8.0f) + 6.0f;
 
-  drawTextAt(dc, s->fTiny, colWithA(p.muted, 200), L"STARTUP & SYSTEM TRAY", cx, y, cw, 16.0f, DT_LEFT | DT_SINGLELINE);
+  drawTextAt(dc, s->fTiny, colWithA(p.muted, 200), trW(lang, "app.options.startupSection"), cx, y, cw, 16.0f, DT_LEFT | DT_SINGLELINE);
   y += 20.0f;
   auto ss = s->store->startupSettings();
-  struct ToggleRow { const wchar_t* label; bool on; int zid; };
-  ToggleRow trs[3] = {{L"Run at startup", ss.runAtStartup, ID_OP_TOGGLE_A},
-                      {L"Run at startup in tray", ss.runAtStartupInTray, ID_OP_TOGGLE_B},
-                      {L"Close to tray", ss.closeToTray, ID_OP_TOGGLE_C}};
+  struct ToggleRow { std::wstring label; bool on; int zid; };
+  ToggleRow trs[3] = {{trW(lang, "app.options.runAtStartup"), ss.runAtStartup, ID_OP_TOGGLE_A},
+                      {trW(lang, "app.options.runAtStartupInTray"), ss.runAtStartupInTray, ID_OP_TOGGLE_B},
+                      {trW(lang, "app.options.closeToTray"), ss.closeToTray, ID_OP_TOGGLE_C}};
   for (int i = 0; i < 3; ++i) {
     float ty = y + i * 40.0f;
     drawTextAt(dc, s->fBody, p.fg, trs[i].label, cx, ty, cw - 60.0f, 34.0f, DT_LEFT | DT_VCENTER | DT_SINGLELINE | DT_END_ELLIPSIS);
@@ -1803,7 +1803,7 @@ void paintOptionsModal(AppState* s, Gdiplus::Graphics& g, HDC dc, int w, int h) 
   }
   y += 3 * 40.0f + 6.0f;
 
-  drawTextAt(dc, s->fTiny, colWithA(p.muted, 200), L"OFFLINE VAULT", cx, y, cw, 16.0f, DT_LEFT | DT_SINGLELINE);
+  drawTextAt(dc, s->fTiny, colWithA(p.muted, 200), trW(lang, "app.options.offlineSection"), cx, y, cw, 16.0f, DT_LEFT | DT_SINGLELINE);
   y += 20.0f;
   float halfW = (cw - 10.0f) * 0.5f;
   drawButton(s, g, dc, p, cx, y, halfW, 36.0f, trW(lang, "app.exportArchive"), ID_OP_EXPORT, 0);
@@ -1829,28 +1829,32 @@ void paintAboutModal(AppState* s, Gdiplus::Graphics& g, HDC dc, int w, int h) {
   if (s->logo) {
     Gdiplus::GraphicsState gs = g.Save();
     g.SetInterpolationMode(Gdiplus::InterpolationModeHighQualityBicubic);
-    g.DrawImage(s->logo.get(), cx - 38.0f, py + 38.0f, 76.0f, 76.0f);
+    g.DrawImage(s->logo.get(), cx - 32.0f, py + 30.0f, 64.0f, 64.0f);
     g.Restore(gs);
   }
-  drawTextAt(dc, s->fDisplay, p.fg, L"ARK-E", px + 20.0f, py + 122.0f, pw - 40.0f, 44.0f, DT_CENTER | DT_VCENTER | DT_SINGLELINE);
-  drawTextAt(dc, s->fSmall, p.accent, L"v4.0.0", px + 20.0f, py + 166.0f, pw - 40.0f, 20.0f, DT_CENTER | DT_SINGLELINE);
-  drawTextAt(dc, s->fBody, p.muted, trW(lang, "app.tagline"), px + 20.0f, py + 190.0f, pw - 40.0f, 24.0f, DT_CENTER | DT_SINGLELINE | DT_END_ELLIPSIS);
-  drawLineGp(g, colWithA(p.line, 180), 1.0f, px + 32.0f, py + 228.0f, px + pw - 32.0f, py + 228.0f);
-  drawTextAt(dc, s->fSmall, p.muted, trW(lang, "app.about.attribution"), px + 40.0f, py + 242.0f, pw - 80.0f, 64.0f,
+  drawTextAt(dc, s->fDisplay, p.fg, L"ARK-E", px + 20.0f, py + 96.0f, pw - 40.0f, 40.0f, DT_CENTER | DT_VCENTER | DT_SINGLELINE);
+  drawTextAt(dc, s->fSmall, p.accent, L"v3.0.0", px + 20.0f, py + 134.0f, pw - 40.0f, 20.0f, DT_CENTER | DT_SINGLELINE);
+  drawTextAt(dc, s->fSmall, p.muted, trW(lang, "app.tagline"), px + 20.0f, py + 156.0f, pw - 40.0f, 20.0f, DT_CENTER | DT_SINGLELINE | DT_END_ELLIPSIS);
+  drawLineGp(g, colWithA(p.line, 180), 1.0f, px + 32.0f, py + 190.0f, px + pw - 32.0f, py + 190.0f);
+  drawTextAt(dc, s->fSmall, p.muted, trW(lang, "app.about.attribution"), px + 40.0f, py + 202.0f, pw - 80.0f, 54.0f,
+             DT_CENTER | DT_TOP | DT_WORDBREAK | DT_END_ELLIPSIS);
+  drawTextAt(dc, s->fSmall, p.muted, trW(lang, "app.about.report"), px + 40.0f, py + 262.0f, pw - 80.0f, 60.0f,
              DT_CENTER | DT_TOP | DT_WORDBREAK | DT_END_ELLIPSIS);
 
   struct Link { const wchar_t* label; const wchar_t* url; };
-  Link links[4] = {{L"mh3n.com", L"https://mh3n.com"}, {L"Dahgan.com", L"https://dahgan.com"},
-                   {L"parsegan.com", L"https://parsegan.com"}, {L"github.com/mh3nj", L"https://github.com/mh3nj"}};
+  Link links[5] = {{L"mh3n.com", L"https://mh3n.com"}, {L"dahgan.com", L"https://dahgan.com"},
+                   {L"parsegan.com", L"https://parsegan.com"}, {L"report@mh3n.com", L"mailto:report@mh3n.com"},
+                   {L"github.com/mh3nj/arke-desktop", L"https://github.com/mh3nj/arke-desktop"}};
   float gap = 10.0f;
   float lw2 = (pw - 80.0f - gap) * 0.5f;
-  float ly = py + 318.0f;
+  float ly = py + 336.0f;
   for (int i = 0; i < 4; ++i) {
     float lx2 = px + 40.0f + (i % 2) * (lw2 + gap);
     float ly2 = ly + (i / 2) * 44.0f;
     drawButton(s, g, dc, p, lx2, ly2, lw2, 36.0f, links[i].label, ID_AB_LINK_BASE + i, 0);
   }
-  drawButton(s, g, dc, p, px + pw - 30.0f - 104.0f, py + ph - 50.0f, 104.0f, 36.0f, trW(lang, "app.themeStudio.close"), ID_MODAL_CLOSE, 0);
+  drawButton(s, g, dc, p, px + 40.0f, ly + 88.0f, pw - 80.0f, 36.0f, links[4].label, ID_AB_LINK_BASE + 4, 0);
+  drawButton(s, g, dc, p, px + pw - 30.0f - 104.0f, py + ph - 48.0f, 104.0f, 36.0f, trW(lang, "app.themeStudio.close"), ID_MODAL_CLOSE, 0);
 }
 
 // ---------------------------------------------------------------- confirm modal
@@ -1876,7 +1880,7 @@ void paintConfirmModal(AppState* s, Gdiplus::Graphics& g, HDC dc, int w, int h) 
   drawButton(s, g, dc, p, px + pw - 28.0f - 104.0f, py + ph - 54.0f, 104.0f, 36.0f, trW(lang, "common.cancel"), ID_CF_CANCEL, 0);
   std::wstring okLbl = trW(lang, "common.delete");
   if (s->confirmKind == CF_RESET) okLbl = trW(lang, "app.resetArchive");
-  else if (s->confirmKind == CF_DEL_THEME && !s->themeDraft.isCustom) okLbl = L"Reset";
+  else if (s->confirmKind == CF_DEL_THEME && !s->themeDraft.isCustom) okLbl = trW(lang, "common.reset");
   drawButton(s, g, dc, p, px + pw - 28.0f - 104.0f - 8.0f - 118.0f, py + ph - 54.0f, 118.0f, 36.0f, okLbl, ID_CF_OK, 2);
 }
 
@@ -2084,12 +2088,12 @@ void saveAddEdit(AppState* s) {
   std::string story = arke_win::toUtf8(s->fields[F_STORY]);
   std::string loc = arke_win::toUtf8(s->fields[F_LOCATION]);
   if (s->editExistingId.empty() && s->editNewPhoto.empty()) {
-    s->editError = L"Please select a photo for this memory.";
+    s->editError = trW(lang, "addMemory.photoRequired");
     if (s->hwnd) InvalidateRect(s->hwnd, nullptr, FALSE);
     return;
   }
   if (story.empty()) {
-    s->editError = L"Please write a story.";
+    s->editError = trW(lang, "addMemory.storyRequired");
     if (s->hwnd) InvalidateRect(s->hwnd, nullptr, FALSE);
     return;
   }
@@ -2336,8 +2340,9 @@ void handleZone(AppState* s, int id, HWND hwnd) {
     }
     return;
   }
-  if (s->modal == M_ABOUT && id >= ID_AB_LINK_BASE && id < ID_AB_LINK_BASE + 4) {
-    const wchar_t* urls[4] = {L"https://mh3n.com", L"https://dahgan.com", L"https://parsegan.com", L"https://github.com/mh3nj"};
+  if (s->modal == M_ABOUT && id >= ID_AB_LINK_BASE && id < ID_AB_LINK_BASE + 5) {
+    const wchar_t* urls[5] = {L"https://mh3n.com", L"https://dahgan.com", L"https://parsegan.com",
+                              L"mailto:report@mh3n.com", L"https://github.com/mh3nj/arke-desktop"};
     ShellExecuteW(nullptr, L"open", urls[id - ID_AB_LINK_BASE], nullptr, nullptr, SW_SHOWNORMAL);
     return;
   }
@@ -2721,7 +2726,7 @@ LRESULT CALLBACK MainWndProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp) {
       s->nid.uFlags = NIF_ICON | NIF_MESSAGE | NIF_TIP;
       s->nid.uCallbackMessage = WM_TRAY_ICON;
       s->nid.hIcon = LoadIconW(s->hInst, MAKEINTRESOURCEW(IDI_ARKE_ICON));
-      wcsncpy(s->nid.szTip, L"ARK-E \u00B7 Personal Memory Archive", 127);
+      wcsncpy(s->nid.szTip, arke_win::toWide(arke::tr(s->store->language(), "app.tray.tooltip")).c_str(), 127);
       s->trayAdded = Shell_NotifyIconW(NIM_ADD, &s->nid) != FALSE;
 
       s->lastTime = static_cast<double>(GetTickCount64()) / 1000.0;
@@ -3079,10 +3084,11 @@ LRESULT CALLBACK MainWndProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp) {
           POINT pt{};
           GetCursorPos(&pt);
           HMENU menu = CreatePopupMenu();
-          AppendMenuW(menu, MF_STRING, ID_TRAY_SHOW, L"Open ARK-E");
-          AppendMenuW(menu, MF_STRING, ID_TRAY_ADD, L"+ Add Memory");
+          const std::string trayLang = s->store->language();
+          AppendMenuW(menu, MF_STRING, ID_TRAY_SHOW, arke_win::toWide(arke::tr(trayLang, "app.tray.open")).c_str());
+          AppendMenuW(menu, MF_STRING, ID_TRAY_ADD, (L"+ " + arke_win::toWide(arke::tr(trayLang, "common.addMemory"))).c_str());
           AppendMenuW(menu, MF_SEPARATOR, 0, nullptr);
-          AppendMenuW(menu, MF_STRING, ID_TRAY_QUIT, L"Quit");
+          AppendMenuW(menu, MF_STRING, ID_TRAY_QUIT, arke_win::toWide(arke::tr(trayLang, "app.tray.quit")).c_str());
           SetForegroundWindow(hwnd);
           TrackPopupMenu(menu, TPM_RIGHTBUTTON, pt.x, pt.y, 0, hwnd, nullptr);
           DestroyMenu(menu);
