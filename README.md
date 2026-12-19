@@ -19,10 +19,11 @@ This repository is the C++20 desktop client. The other ARK-E repositories are:
 - Black hole landing scene and a real 3D constellation: glowing memory orbs on a sphere, drag to orbit, wheel to zoom, and slow auto rotation.
 - Memories with the same mood connect with colored 3D curves, and a thin line links memories in order.
 - Hover an orb to preview its story, click it to open the memory, and switch to the cards view when you want a list.
+- Modern in-app interface: rounded panels, glass top bar, slide-in menu, and animated overlays drawn inside the main window. Add/edit, memory view, gift, theme studio, options, about, and confirm dialogs never open as separate windows. Only the system file picker appears for choosing photos, archives, and gift PNG output.
 - Add, edit, and delete memories with a photo, story, mood, and location.
 - Threaded replies up to three levels deep.
 - Five default moods plus custom moods with your own label, color, and emoji.
-- Theme Studio with 34 built-in light and dark themes from `mh3nj-themes`, plus custom themes.
+- Theme Studio with 34 built-in light and dark themes from `mh3nj-themes`, plus custom themes. Live preview as you edit, an in-app color palette, and typed hex tokens.
 - Nine interface languages (English, Persian, German, Arabic, Turkish, Japanese, Korean, Chinese, Hindi), including full RTL layout for Persian and Arabic.
 - System tray icon, close to tray, start hidden in tray, and optional autostart.
 - ZIP archive export and import using `memories.json` and the `images/` folder, compatible with the web and mobile archives.
@@ -104,7 +105,7 @@ Use Export in the app to create a ZIP archive that can be imported into ARK-E on
 ├── src/ui/                 Qt 6 Quick application bridge and main window
 ├── qml/                    Qt Quick/QML views and dialogs
 ├── qt/                     Earlier Qt Widgets prototype
-├── win32/                  Native Win32 build, dialogs, resources, and NSIS script
+├── win32/                  Native Win32 build: custom-painted UI (main.cpp), legacy dialogs, resources, NSIS script
 ├── packaging/
 │   ├── windows/            Windows installer build script
 │   └── linux/              Linux package build script
