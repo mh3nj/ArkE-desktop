@@ -38,7 +38,7 @@ jobs:
         run: |
           $env:PATH = "C:\msys64\ucrt64\bin;$env:PATH"
           pwsh -NoProfile -ExecutionPolicy Bypass -File packaging/windows/build_installers.ps1
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: arke-desktop-windows
           path: builds/windows/*
