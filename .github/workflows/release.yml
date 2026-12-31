@@ -4,12 +4,17 @@ on:
   release:
     types: [published]
   workflow_dispatch:
+    inputs:
+      tag_name:
+        description: Release tag to build and attach installers to
+        required: true
+        type: string
 
 permissions:
   contents: read
 
 concurrency:
-  group: desktop-release-${{ github.event.release.tag_name || github.ref_name }}
+  group: desktop-release-${{ github.event.release.tag_name || inputs.tag_name || github.ref_name }}
   cancel-in-progress: false
 
 jobs:
@@ -21,10 +26,12 @@ jobs:
         with:
           ref: ${{ github.event.repository.default_branch }}
       - name: Match tag to desktop version
+        env:
+          RELEASE_TAG: ${{ github.event.release.tag_name || inputs.tag_name || github.ref_name }}
         run: |
           version="$(sed -nE 's/^project\(arke-desktop VERSION ([0-9.]+).*/\1/p' legacy/qt/CMakeLists.txt)"
-          if [[ -z "$version" || "$GITHUB_REF_NAME" != "v$version" ]]; then
-            echo "Release tag $GITHUB_REF_NAME does not match desktop version v$version." >&2
+          if [[ -z "$version" || "$RELEASE_TAG" != "v$version" ]]; then
+            echo "Release tag $RELEASE_TAG does not match desktop version v$version." >&2
             exit 1
           fi
 
@@ -147,5 +154,6 @@ jobs:
           merge-multiple: true
       - uses: softprops/action-gh-release@v2
         with:
+          tag_name: ${{ github.event.release.tag_name || inputs.tag_name || github.ref_name }}
           files: release-assets/*
           fail_on_unmatched_files: true
