@@ -56,7 +56,7 @@ if(ARKE_BUILD_GUI)
   install(TARGETS arke-desktop RUNTIME DESTINATION bin)
   install(FILES assets/logo.svg DESTINATION share/icons/hicolor/scalable/apps RENAME arke.svg)
   install(DIRECTORY ../../assets/translations DESTINATION share/arke/assets)
-  install(FILES ../../packaging/linux/arke.appdata.xml DESTINATION share/metainfo)
+  install(FILES ../../packaging/linux/com.dahgan.arke.metainfo.xml DESTINATION share/metainfo)
 endif()
 
 # CPack configuration for Windows MSI (WiX), Windows NSIS, Linux DEB, and Linux RPM
