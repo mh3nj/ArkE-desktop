@@ -8,11 +8,14 @@ ARK-E is a private, local-first memory archive. Version 3.0.0 brings the redesig
 
 | Platform | File | Notes |
 |----------|------|-------|
-| Windows | `ArkE-Setup-3.0.0.exe` | Installer for ARK-E Desktop 3.0.0 |
-| Windows (MSI) | `ArkE-3.0.0.msi` | MSI installer for ARK-E Desktop 3.0.0 |
-| Windows (portable) | `ArkE.exe` | Standalone executable, no install needed |
-| Android | `arke-mobile-3.0.0.apk` | Universal release APK, debug-signed for testing |
-| Web | `arke-web-3.0.0.zip` | Static site build, upload to any static host |
+| Windows | `ArkE-Setup-3.0.0.exe` | NSIS installer |
+| Windows | `ArkE-3.0.0.msi` | MSI installer |
+| Linux | `ArkE-3.0.0-linux-x86_64.deb` | Debian package |
+| Linux | `ArkE-3.0.0-linux-x86_64.rpm` | RPM package |
+| Linux | `ArkE-3.0.0-linux-x86_64.AppImage` | Portable AppImage |
+| macOS | `ArkE-3.0.0-macos-<arch>.dmg` | Unsigned DMG installer |
+| Android | `arke-mobile-3.0.0.apk` | APK uploaded manually |
+| Web | CI artifact | Static site build, unchanged |
 
 ## Highlights
 
@@ -51,7 +54,7 @@ ARK-E is a private, local-first memory archive. Version 3.0.0 brings the redesig
 ## Compatibility
 
 - Archive format is compatible across desktop, web, and mobile.
-- Windows 10 and 11 (x64), modern browsers, Android.
+- Windows 10 and 11 (x64), Linux (x86_64), macOS (runner architecture), modern browsers, Android.
 - 9 languages, 34 theme presets.
 
 ## Checks
