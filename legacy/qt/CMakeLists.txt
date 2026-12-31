@@ -53,7 +53,10 @@ if(ARKE_BUILD_GUI)
   )
   target_compile_definitions(arke-desktop PRIVATE ARKE_APP_VERSION="${PROJECT_VERSION}")
 
-  install(TARGETS arke-desktop RUNTIME DESTINATION bin)
+  install(TARGETS arke-desktop
+    BUNDLE DESTINATION .
+    RUNTIME DESTINATION bin
+  )
   install(FILES assets/logo.svg DESTINATION share/icons/hicolor/scalable/apps RENAME arke.svg)
   install(DIRECTORY ../../assets/translations DESTINATION share/arke/assets)
   install(FILES ../../packaging/linux/com.dahgan.arke.metainfo.xml DESTINATION share/metainfo)
