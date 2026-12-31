@@ -32,6 +32,7 @@ int main(int argc, char* argv[]) {
   app.setApplicationName(QStringLiteral("ARK-E"));
   app.setOrganizationName(QStringLiteral("Dahgan"));
   app.setApplicationDisplayName(QStringLiteral("ARK-E"));
+  app.setApplicationVersion(QStringLiteral(ARKE_APP_VERSION));
   app.setQuitOnLastWindowClosed(false);
   app.setWindowIcon(QIcon(":/assets/logo.svg"));
   QQuickStyle::setStyle(QStringLiteral("Basic"));

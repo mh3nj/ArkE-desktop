@@ -3,16 +3,18 @@
 ![Version](https://img.shields.io/badge/version-3.0.0-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 ![C++](https://img.shields.io/badge/C%2B%2B-20-00599c)
-![Platform](https://img.shields.io/badge/platform-Windows-lightgrey)
+![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS-lightgrey)
 ![Offline](https://img.shields.io/badge/works-offline-brightgreen)
 ![RTL](https://img.shields.io/badge/rtl-ready-8b5cf6)
 
-ARK-E Desktop is the offline Windows client of the ARK-E personal memory archive. It keeps photos, stories, moods, locations, and threaded replies in a local vault. ZIP export and import stay compatible with the web and mobile clients.
+ARK-E Desktop is the offline desktop client of the ARK-E personal memory archive. It keeps photos, stories, moods, locations, and threaded replies in a local vault. ZIP export and import stay compatible with the web and mobile clients.
+
+Windows uses the native Win32 client. Linux and macOS packages use the Qt 6 / QML client in `legacy/qt`.
 
 The ARK-E family:
 
 - [arke](https://github.com/mh3nj/ArkE): browser web app (React + Vite).
-- [arke-desktop](https://github.com/mh3nj/ArkE-desktop): this Windows client (C++20, Win32, GDI+).
+- [arke-desktop](https://github.com/mh3nj/ArkE-desktop): this desktop client (C++20, Win32 on Windows, Qt 6 / QML on Linux and macOS).
 - [arke-mobile](https://github.com/mh3nj/ArkE-mobile): Android app (Flutter).
 
 An archive exported from one client imports into the other two.
@@ -45,12 +47,13 @@ Screenshots were captured from the Windows build (1224 x 811 window).
 - **System tray**: tray icon, close to tray, start hidden in tray, and optional autostart.
 - **Archive export and import**: ZIP file with `memories.json` and `images/`, compatible with the web and mobile clients.
 - **Offline**: no accounts, no telemetry, and no network requests outside the optional LAN sync.
+- **Linux and macOS**: use the Qt 6 / QML client, implemented separately from the native Windows client.
 
 ## Download and install
 
-Download `ArkE-Setup-3.0.0.exe` or `ArkE-3.0.0.msi` from the [Releases](https://github.com/mh3nj/ArkE-desktop/releases) page. The installer adds ARK-E to the Start Menu and the Desktop and includes an uninstaller.
+Download the Windows MSI or NSIS installer, or the Linux DEB, RPM, or AppImage package from the [Releases](https://github.com/mh3nj/ArkE-desktop/releases) page. macOS releases are distributed as DMG files. All desktop installers are built from version 3.0.0.
 
-The app stores its vault under `%APPDATA%\ArkE`:
+The Windows app stores its vault under `%APPDATA%\ArkE`:
 
 ```
 %APPDATA%\ArkE\
@@ -63,11 +66,11 @@ The app stores its vault under `%APPDATA%\ArkE`:
 
 ## Build from source
 
-Requirements:
+### Windows
 
 - MinGW-w64 (`g++` and `windres` on `PATH`)
 - NSIS (`makensis` on `PATH`, or installed at `C:\Program Files (x86)\NSIS`)
-- WiX Toolset v3 (optional, for the MSI). The script looks for `candle.exe` and `light.exe` on `PATH` or in `C:\Program Files (x86)\WiX Toolset v3.14\bin`.
+- WiX Toolset v3 (for the MSI). The script looks for `candle.exe` and `light.exe` on `PATH` or in `C:\Program Files (x86)\WiX Toolset v3.14\bin`.
 
 Run from PowerShell in the repository root:
 
@@ -78,8 +81,28 @@ powershell -NoProfile -ExecutionPolicy Bypass -File packaging/windows/build_inst
 The script writes these files to `builds\windows\`:
 
 - `ArkE.exe`: static native executable.
-- `ArkE-Setup.exe`: NSIS installer.
-- `ArkE-3.0.0.msi`: MSI installer (when WiX is installed).
+- `ArkE-Setup-3.0.0.exe`: NSIS installer.
+- `ArkE-3.0.0.msi`: MSI installer.
+
+### Linux
+
+Install CMake, Qt 6 development packages, `dpkg-dev`, `rpm`, `linuxdeploy`, and `linuxdeploy-plugin-qt`, then run:
+
+```bash
+bash packaging/linux/build_packages.sh
+```
+
+The script runs the C++ tests and writes the DEB, RPM, and AppImage packages to `builds/linux/`.
+
+### macOS
+
+Install Xcode Command Line Tools, CMake, and Qt 6 with Homebrew, then run:
+
+```bash
+bash packaging/macos/build_installer.sh
+```
+
+The script runs the C++ tests, bundles Qt with the app, and writes a DMG to `builds/macos/`. The DMG is unsigned.
 
 Build output is ignored by Git.
 
@@ -90,9 +113,10 @@ Build output is ignored by Git.
 ├── .github/                CI workflow, issue templates, pull request template
 ├── assets/                 App icon, embedded logo, translation data
 ├── docs/screenshots/       Images used in this README
-├── legacy/qt/              First Qt 6 prototype and its core tests (not shipped)
+├── legacy/qt/              Qt 6 / QML client for Linux and macOS
 ├── packaging/
-│   ├── linux/              Packaging script for the Qt prototype
+│   ├── linux/              DEB, RPM, AppImage, and AppStream metadata
+│   ├── macos/              DMG packaging
 │   └── windows/            Build script, NSIS, WiX, resource file, manifest
 ├── release/                Release notes
 ├── src/
@@ -106,9 +130,9 @@ Build output is ignored by Git.
 
 ## Tech stack
 
-- C++20, Win32 API, GDI+ for drawing and text.
-- Header-only core in `src/core/`: vault store, JSON, ZIP archive, i18n data, and 34 theme presets.
-- No third-party runtime dependencies. The executable is statically linked.
+- C++20, Win32 API and GDI+ on Windows; Qt 6 / QML on Linux and macOS.
+- The Windows client uses the header-only core in `src/core/`. The Qt client has its own core in `legacy/qt/src/core/`.
+- The Windows executable is statically linked. Linux and macOS builds use Qt 6; AppImage and DMG packages bundle Qt.
 
 ## Archive format
 

@@ -1,18 +1,18 @@
 <RCC>
   <qresource prefix="/">
-    <file>../assets/logo.svg</file>
-    <file>../qml/Main.qml</file>
-    <file>../qml/ThemeStudioDialog.qml</file>
-    <file>../qml/SettingsDialog.qml</file>
-    <file>../qml/AboutDialog.qml</file>
-    <file>../../assets/translations/en.json</file>
-    <file>../../assets/translations/fa.json</file>
-    <file>../../assets/translations/de.json</file>
-    <file>../../assets/translations/ar.json</file>
-    <file>../../assets/translations/tr.json</file>
-    <file>../../assets/translations/ja.json</file>
-    <file>../../assets/translations/ko.json</file>
-    <file>../../assets/translations/zh.json</file>
-    <file>../../assets/translations/hi.json</file>
+    <file alias="assets/logo.svg">../assets/logo.svg</file>
+    <file alias="qml/Main.qml">../qml/Main.qml</file>
+    <file alias="qml/ThemeStudioDialog.qml">../qml/ThemeStudioDialog.qml</file>
+    <file alias="qml/SettingsDialog.qml">../qml/SettingsDialog.qml</file>
+    <file alias="qml/AboutDialog.qml">../qml/AboutDialog.qml</file>
+    <file alias="assets/translations/en.json">../../../assets/translations/en.json</file>
+    <file alias="assets/translations/fa.json">../../../assets/translations/fa.json</file>
+    <file alias="assets/translations/de.json">../../../assets/translations/de.json</file>
+    <file alias="assets/translations/ar.json">../../../assets/translations/ar.json</file>
+    <file alias="assets/translations/tr.json">../../../assets/translations/tr.json</file>
+    <file alias="assets/translations/ja.json">../../../assets/translations/ja.json</file>
+    <file alias="assets/translations/ko.json">../../../assets/translations/ko.json</file>
+    <file alias="assets/translations/zh.json">../../../assets/translations/zh.json</file>
+    <file alias="assets/translations/hi.json">../../../assets/translations/hi.json</file>
   </qresource>
 </RCC>

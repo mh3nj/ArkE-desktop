@@ -1,15 +1,15 @@
-# Legacy Qt prototype
+# Qt desktop client
 
-This folder holds the first Qt 6 / QML version of ARK-E Desktop. It is kept for reference only. The shipped Windows app is the native Win32 build in `src/win32/`.
+This Qt 6 / QML client is packaged for Linux and macOS. The Windows release uses the native Win32 client in `src/win32/`.
 
-The Qt code still builds with CMake and has its own core tests. The CI workflow runs those tests.
+The older Qt Widgets prototype under `qt/` is kept for reference and is not included in release packages. The current Qt client and its core tests build with CMake.
 
 ## Layout
 
 - `src/core/`: Qt-side core library (themes, settings, i18n, archive store).
 - `src/ui/`: Qt Quick application and tray controller.
 - `qml/`: QML views.
-- `qt/`: early Qt Widgets prototype.
+- `qt/`: early Qt Widgets prototype, not shipped.
 - `resources/arke.qrc`: resources for the Qt Quick build.
 - `assets/`: Qt logos used by the resource files.
 - `tests/`: core tests built by `CMakeLists.txt`.
@@ -23,4 +23,4 @@ cmake --build build -j
 ctest --test-dir build --output-on-failure
 ```
 
-Add `-DARKE_BUILD_GUI=ON` when Qt 6 (Quick, Widgets, Svg, QuickControls2) is installed.
+The Linux and macOS packaging scripts build the GUI with Qt 6 (Quick, Widgets, Svg, QuickControls2).

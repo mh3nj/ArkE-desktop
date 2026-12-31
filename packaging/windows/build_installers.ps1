@@ -1,12 +1,16 @@
 # Builds the native Win32 ARK-E desktop executable, the NSIS installer, and the MSI installer.
-# Requirements: MinGW-w64 g++ + windres, NSIS (makensis). WiX Toolset v3 is optional for the MSI.
-# Output: builds\windows\ArkE.exe, builds\windows\ArkE-Setup.exe, builds\windows\ArkE-3.0.0.msi
+# Requirements: MinGW-w64 g++ + windres, NSIS (makensis), and WiX Toolset v3 for the MSI.
+# Output: builds\windows\ArkE.exe, builds\windows\ArkE-Setup-<version>.exe, builds\windows\ArkE-<version>.msi
 $ErrorActionPreference = "Stop"
 
 $Root = Resolve-Path (Join-Path $PSScriptRoot "..\..")
 Set-Location $Root
 
-$Version = "3.0.0"
+$CMakeLists = Get-Content (Join-Path $Root "legacy\qt\CMakeLists.txt") -Raw
+if ($CMakeLists -notmatch 'project\(arke-desktop VERSION ([0-9.]+)') {
+    throw "Could not read the desktop version from legacy\qt\CMakeLists.txt."
+}
+$Version = $Matches[1]
 $OutDir = Join-Path $Root "builds\windows"
 $ObjDir = Join-Path $Root "build-win32"
 $WinDir = Join-Path $Root "packaging\windows"
@@ -44,7 +48,7 @@ if ($LASTEXITCODE -ne 0) { throw "windres failed" }
 if ($LASTEXITCODE -ne 0) { throw "g++ failed" }
 
 Push-Location $WinDir
-& $MakeNsis "installer.nsi"
+& $MakeNsis "/DPRODUCT_VERSION=$Version" "installer.nsi"
 if ($LASTEXITCODE -ne 0) { throw "makensis failed" }
 Pop-Location
 
@@ -52,7 +56,7 @@ if ($Candle -and $Light) {
     $WixObj = Join-Path $ObjDir "ArkE.wix.obj"
     $Msi = Join-Path $OutDir "ArkE-$Version.msi"
     Push-Location $WinDir
-    & $Candle "installer.wxs" -o $WixObj -arch x64 -nologo
+    & $Candle "installer.wxs" -o $WixObj -arch x64 -nologo "-dProductVersion=$Version"
     if ($LASTEXITCODE -ne 0) { Pop-Location; throw "candle failed" }
     & $Light $WixObj -o $Msi -nologo -sice:ICE60 -sice:ICE61
     if ($LASTEXITCODE -ne 0) { Pop-Location; throw "light failed" }
@@ -63,4 +67,4 @@ if ($Candle -and $Light) {
 }
 
 Write-Host "Built: $OutDir\ArkE.exe"
-Write-Host "Installer: $OutDir\ArkE-Setup.exe"
+Write-Host "Installer: $OutDir\ArkE-Setup-$Version.exe"

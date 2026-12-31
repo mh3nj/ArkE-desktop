@@ -3,7 +3,7 @@
   <Product Id="*"
            Name="ARK-E"
            Language="1033"
-           Version="3.0.0.0"
+           Version="$(var.ProductVersion).0"
            Manufacturer="Dahgan (Mohsen Jafari)"
            UpgradeCode="7A2E3F4B-9C10-4D3E-8B2F-1D6E4A7C5910">
     <Package InstallerVersion="200" Compressed="yes" InstallScope="perMachine" Platform="x64"/>

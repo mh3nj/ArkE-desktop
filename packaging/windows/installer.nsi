@@ -1,14 +1,18 @@
 !include "MUI2.nsh"
 
+!ifndef PRODUCT_VERSION
+!define PRODUCT_VERSION "3.0.0"
+!endif
+
 Name "ARK-E"
-OutFile "..\..\builds\windows\ArkE-Setup.exe"
+OutFile "..\..\builds\windows\ArkE-Setup-${PRODUCT_VERSION}.exe"
 Unicode true
-VIProductVersion "3.0.0.0"
+VIProductVersion "${PRODUCT_VERSION}.0"
 VIAddVersionKey "ProductName" "ARK-E"
-VIAddVersionKey "ProductVersion" "3.0.0"
+VIAddVersionKey "ProductVersion" "${PRODUCT_VERSION}"
 VIAddVersionKey "FileDescription" "ARK-E Personal Offline Memory Archive"
 VIAddVersionKey "CompanyName" "Dahgan"
-VIAddVersionKey "FileVersion" "3.0.0"
+VIAddVersionKey "FileVersion" "${PRODUCT_VERSION}"
 VIAddVersionKey "LegalCopyright" "Copyright (c) 2026 Mohsen Jafari"
 InstallDir "$PROGRAMFILES64\ArkE"
 InstallDirRegKey HKCU "Software\Dahgan\ArkE" "InstallDir"
