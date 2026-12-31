@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <Product Id="*"
+           Name="ARK-E"
+           Language="1033"
+           Version="3.0.0.0"
+           Manufacturer="Dahgan (Mohsen Jafari)"
+           UpgradeCode="7A2E3F4B-9C10-4D3E-8B2F-1D6E4A7C5910">
+    <Package InstallerVersion="200" Compressed="yes" InstallScope="perMachine" Platform="x64"/>
+    <MajorUpgrade DowngradeErrorMessage="A newer version of ARK-E is already installed."/>
+    <Media Id="1" Cabinet="arke.cab" EmbedCab="yes"/>
+
+    <Icon Id="ArkeIcon.ico" SourceFile="..\..\assets\icon.ico"/>
+    <Property Id="ARPPRODUCTICON" Value="ArkeIcon.ico"/>
+
+    <Directory Id="TARGETDIR" Name="SourceDir">
+      <Directory Id="ProgramFiles64Folder">
+        <Directory Id="INSTALLDIR" Name="ArkE"/>
+      </Directory>
+      <Directory Id="ProgramMenuFolder">
+        <Directory Id="ApplicationProgramsFolder" Name="ARK-E"/>
+      </Directory>
+      <Directory Id="DesktopFolder" Name="Desktop"/>
+    </Directory>
+
+    <DirectoryRef Id="INSTALLDIR">
+      <Component Id="MainExecutable" Guid="B8C73210-1421-48F2-9B45-31E811A9D102" Win64="yes">
+        <File Id="ArkeExe" Source="..\..\builds\windows\ArkE.exe" KeyPath="yes"/>
+      </Component>
+    </DirectoryRef>
+
+    <DirectoryRef Id="ApplicationProgramsFolder">
+      <Component Id="ApplicationShortcut" Guid="D1E2F3A4-5566-4778-899A-BCDEF0123456" Win64="yes">
+        <Shortcut Id="ApplicationStartMenuShortcut"
+                  Name="ARK-E"
+                  Description="Personal Offline Memory Archive"
+                  Target="[INSTALLDIR]ArkE.exe"
+                  WorkingDirectory="INSTALLDIR"
+                  Icon="ArkeIcon.ico"/>
+        <RemoveFolder Id="CleanProgramsFolder" On="uninstall"/>
+        <RegistryValue Root="HKCU" Key="Software\Dahgan\ArkE" Name="installed" Type="integer" Value="1" KeyPath="yes"/>
+      </Component>
+    </DirectoryRef>
+
+    <DirectoryRef Id="DesktopFolder">
+      <Component Id="DesktopShortcut" Guid="E2F3A4B5-6677-4889-9AAB-CDEF01234567" Win64="yes">
+        <Shortcut Id="DesktopShortcutLink"
+                  Name="ARK-E"
+                  Description="Personal Offline Memory Archive"
+                  Target="[INSTALLDIR]ArkE.exe"
+                  WorkingDirectory="INSTALLDIR"
+                  Icon="ArkeIcon.ico"/>
+        <RegistryValue Root="HKCU" Key="Software\Dahgan\ArkE" Name="desktopShortcut" Type="integer" Value="1" KeyPath="yes"/>
+      </Component>
+    </DirectoryRef>
+
+    <Feature Id="ProductFeature" Title="ARK-E Desktop" Level="1">
+      <ComponentRef Id="MainExecutable"/>
+      <ComponentRef Id="ApplicationShortcut"/>
+      <ComponentRef Id="DesktopShortcut"/>
+    </Feature>
+  </Product>
+</Wix>

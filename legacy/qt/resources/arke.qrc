@@ -1,0 +1,18 @@
+<RCC>
+  <qresource prefix="/">
+    <file>../assets/logo.svg</file>
+    <file>../qml/Main.qml</file>
+    <file>../qml/ThemeStudioDialog.qml</file>
+    <file>../qml/SettingsDialog.qml</file>
+    <file>../qml/AboutDialog.qml</file>
+    <file>../../assets/translations/en.json</file>
+    <file>../../assets/translations/fa.json</file>
+    <file>../../assets/translations/de.json</file>
+    <file>../../assets/translations/ar.json</file>
+    <file>../../assets/translations/tr.json</file>
+    <file>../../assets/translations/ja.json</file>
+    <file>../../assets/translations/ko.json</file>
+    <file>../../assets/translations/zh.json</file>
+    <file>../../assets/translations/hi.json</file>
+  </qresource>
+</RCC>

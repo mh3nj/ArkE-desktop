@@ -1,46 +1,65 @@
 # Contributing to ARK-E Desktop
 
-Thanks for your interest in ARK-E Desktop. Issues and pull requests are welcome.
+Issues and pull requests are welcome.
 
 ## Before you start
 
 - Open an issue first for large changes, new features, or refactors, so the design can be discussed before you write code.
 - Keep pull requests focused. One change per pull request is easier to review.
-- Do not commit build output, installers, or local IDE files. The `.gitignore` already covers them.
+- Do not commit build output, installers, or local editor files. The `.gitignore` covers them.
 
 ## Development setup
 
-Requirements for the native Win32 build:
+The shipped app is the native Win32 build. Requirements:
 
 - MinGW-w64 (`g++`, `windres`)
-- NSIS (`makensis`) for the installer
+- NSIS (`makensis`) for the setup installer
+- WiX Toolset v3 (optional) for the MSI installer
 - Git Bash or PowerShell on Windows
 
-Requirements for the Qt 6 build:
+The old Qt 6 prototype in `legacy/qt/` is kept for reference. Its CMake build needs CMake 3.21 or newer, g++, and optionally Qt 6 with Quick, Widgets, Svg, and QuickControls2.
 
-- CMake 3.21 or newer
-- Qt 6 with Quick, Widgets, Svg, and QuickControls2
+## Build
 
-Build and test commands are in the [README](README.md).
+Native build and installers:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File packaging/windows/build_installers.ps1
+```
+
+Qt core tests:
+
+```bash
+cmake -S legacy/qt -B build -DARKE_BUILD_GUI=OFF -DCMAKE_BUILD_TYPE=Release
+cmake --build build -j
+ctest --test-dir build --output-on-failure
+```
+
+## Code layout
+
+- `src/core/`: header-only core shared by the Win32 app. Keep it free of UI code.
+- `src/win32/`: Win32 user interface, overlays, gift renderer, and LAN sync.
+- `packaging/windows/`: installer scripts and Windows resources.
+- `assets/`: icon, embedded logo, and translation files.
+- `legacy/qt/`: Qt prototype and its tests. Do not add new features there.
 
 ## Code style
 
-- C++20, four-space indentation is not used here; match the existing two-space style.
-- Keep the core in `core/` and `src/core/` free of UI code so all front ends can share it.
+- C++20, two-space indentation, matching the existing files.
 - Use `snake_case` in Qt-facing headers and `camelCase` in the header-only core where the surrounding file already uses it.
 - Do not add third-party runtime dependencies to the native Win32 build.
-- User-facing text must go through the translation layer, not hard-coded strings.
+- Put user-facing text in the translation layer, not in hard-coded strings.
 
 ## Pull request checklist
 
-- [ ] The native Win32 build still compiles with `packaging/windows/build_installers.ps1`.
-- [ ] Core tests pass with `ctest`.
-- [ ] New user-facing strings exist in all nine locale files in `assets/translations/`.
-- [ ] The README or docs are updated if behavior changes.
+- [ ] The Win32 build still compiles with `packaging/windows/build_installers.ps1`.
+- [ ] The Qt core tests pass with `ctest` when the change touches `legacy/qt/` or `assets/translations/`.
+- [ ] New user-facing strings exist in all nine locale files in `assets/translations/` and in the embedded translation data.
+- [ ] The README or docs are updated when behavior or paths change.
 
 ## Commit messages
 
-Use short imperative messages, for example:
+Use short imperative messages:
 
 ```
 Add custom mood color validation

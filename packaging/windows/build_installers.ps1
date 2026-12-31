@@ -1,18 +1,24 @@
-# Builds the native Win32 ARK-E desktop executable and the NSIS installer.
-# Requirements: MinGW-w64 g++ + windres, NSIS (makensis).
-# Output: builds\windows\ArkE.exe and builds\windows\ArkE-Setup.exe
+# Builds the native Win32 ARK-E desktop executable, the NSIS installer, and the MSI installer.
+# Requirements: MinGW-w64 g++ + windres, NSIS (makensis). WiX Toolset v3 is optional for the MSI.
+# Output: builds\windows\ArkE.exe, builds\windows\ArkE-Setup.exe, builds\windows\ArkE-3.0.0.msi
 $ErrorActionPreference = "Stop"
 
 $Root = Resolve-Path (Join-Path $PSScriptRoot "..\..")
 Set-Location $Root
 
-function Find-Tool([string]$Name, [string[]]$Fallbacks) {
+$Version = "3.0.0"
+$OutDir = Join-Path $Root "builds\windows"
+$ObjDir = Join-Path $Root "build-win32"
+$WinDir = Join-Path $Root "packaging\windows"
+
+function Find-Tool([string]$Name, [string[]]$Fallbacks, [switch]$Optional) {
     $cmd = Get-Command $Name -ErrorAction SilentlyContinue
     if ($cmd) { return $cmd.Source }
     foreach ($p in $Fallbacks) {
         if (Test-Path $p) { return $p }
     }
-    throw "$Name was not found. Install MinGW-w64 and NSIS, then run this script again."
+    if ($Optional) { return $null }
+    throw "$Name was not found. Install the required tools, then run this script again."
 }
 
 $Gpp = Find-Tool "g++" @()
@@ -21,27 +27,40 @@ $MakeNsis = Find-Tool "makensis" @(
     "C:\Program Files (x86)\NSIS\makensis.exe",
     "C:\Program Files\NSIS\makensis.exe"
 )
+$WixBin = "C:\Program Files (x86)\WiX Toolset v3.14\bin"
+$Candle = Find-Tool "candle" @("$WixBin\candle.exe") -Optional
+$Light = Find-Tool "light" @("$WixBin\light.exe") -Optional
 
-$OutDir = Join-Path $Root "builds\windows"
-$ObjDir = Join-Path $Root "build-win32"
 New-Item -ItemType Directory -Force -Path $OutDir, $ObjDir | Out-Null
 
-Push-Location (Join-Path $Root "win32")
-& $Windres "resource.rc" -O coff -o (Join-Path $ObjDir "resource.o")
+& $Windres (Join-Path $WinDir "resource.rc") -O coff -o (Join-Path $ObjDir "resource.o")
 if ($LASTEXITCODE -ne 0) { throw "windres failed" }
-Pop-Location
 
 & $Gpp -std=c++20 -O2 -DUNICODE -D_UNICODE -mwindows -static -static-libgcc -static-libstdc++ `
-    -Iwin32 -Icore -Isrc/core `
-    "win32/main.cpp" (Join-Path $ObjDir "resource.o") `
+    -Isrc/win32 -Isrc/core `
+    "src/win32/main.cpp" (Join-Path $ObjDir "resource.o") `
     -o (Join-Path $OutDir "ArkE.exe") `
-    -lcomctl32 -lcomdlg32 -lole32 -lshell32 -lshlwapi -lgdiplus -luuid -lmsimg32
+    -lcomctl32 -lcomdlg32 -lole32 -lshell32 -lshlwapi -lgdiplus -luuid -lmsimg32 -lws2_32
 if ($LASTEXITCODE -ne 0) { throw "g++ failed" }
 
-Push-Location (Join-Path $Root "win32")
+Push-Location $WinDir
 & $MakeNsis "installer.nsi"
 if ($LASTEXITCODE -ne 0) { throw "makensis failed" }
 Pop-Location
+
+if ($Candle -and $Light) {
+    $WixObj = Join-Path $ObjDir "ArkE.wix.obj"
+    $Msi = Join-Path $OutDir "ArkE-$Version.msi"
+    Push-Location $WinDir
+    & $Candle "installer.wxs" -o $WixObj -arch x64 -nologo
+    if ($LASTEXITCODE -ne 0) { Pop-Location; throw "candle failed" }
+    & $Light $WixObj -o $Msi -nologo -sice:ICE60 -sice:ICE61
+    if ($LASTEXITCODE -ne 0) { Pop-Location; throw "light failed" }
+    Pop-Location
+    Write-Host "MSI: $Msi"
+} else {
+    Write-Host "WiX Toolset v3 was not found. Skipping the MSI build."
+}
 
 Write-Host "Built: $OutDir\ArkE.exe"
 Write-Host "Installer: $OutDir\ArkE-Setup.exe"

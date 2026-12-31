@@ -9,6 +9,7 @@ ARK-E is a private, local-first memory archive. Version 3.0.0 brings the redesig
 | Platform | File | Notes |
 |----------|------|-------|
 | Windows | `ArkE-Setup-3.0.0.exe` | Installer for ARK-E Desktop 3.0.0 |
+| Windows (MSI) | `ArkE-3.0.0.msi` | MSI installer for ARK-E Desktop 3.0.0 |
 | Windows (portable) | `ArkE.exe` | Standalone executable, no install needed |
 | Android | `arke-mobile-3.0.0.apk` | Universal release APK, debug-signed for testing |
 | Web | `arke-web-3.0.0.zip` | Static site build, upload to any static host |
@@ -55,7 +56,7 @@ ARK-E is a private, local-first memory archive. Version 3.0.0 brings the redesig
 
 ## Checks
 
-- Desktop built with MinGW g++ 13.2.0 and NSIS.
+- Desktop built with MinGW g++ 13.2.0 and NSIS and WiX Toolset 3.14.
 - Web built with Vite 7.2; locale and theme tests pass (4/4).
 - Mobile built with Flutter 3.44.1; `flutter analyze` reports info-level deprecation notices only.
 
